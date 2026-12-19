@@ -1,11 +1,15 @@
 # PulseLens AI — GenAI Sentiment Analysis & Customer Insights
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20App-6366F1?logo=render&logoColor=white)](https://pulselens-ai.onrender.com/)
 [![CI](https://github.com/utkarshcc2/PulseLens-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/utkarshcc2/PulseLens-AI/actions/workflows/ci.yml)
 ![Python 3.12+](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.115%2B-009688?logo=fastapi&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-Analytics-150458?logo=pandas&logoColor=white)
 ![Chart.js](https://img.shields.io/badge/Chart.js-6%20Visualizations-FF6384?logo=chartdotjs&logoColor=white)
 ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
+> **🚀 Live Web App:** **https://pulselens-ai.onrender.com/**  
+> *(Hosted on Render Free Tier — works immediately in **Offline NLP** mode with built-in demo reviews or your own Excel/CSV uploads; first request after inactivity may take ~30–50s to wake.)*
 
 A dark-aesthetic, **online + offline** GenAI Sentiment Analysis & Customer Insights web platform built with **Python, FastAPI, Pandas, openpyxl, Chart.js**, and a custom **Midnight-Aurora** glass UI.
 
