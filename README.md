@@ -99,7 +99,6 @@ PulseLens-AI/
 │   ├── test_analyzer.py               # Sentiment, negation & issue tests
 │   └── test_api.py                    # FastAPI endpoint integration tests
 ├── sample_100_customer_reviews.csv    # Ready-to-upload 100-review test CSV
-├── PulseLens_AI_Interview_Notes.pdf   # Architecture & interview Q&A notes
 ├── Dockerfile                         # Production container (non-root user)
 ├── render.yaml                        # 1-click Render Blueprint config
 ├── requirements.txt                   # Runtime dependencies
@@ -162,9 +161,3 @@ $env:GEMINI_API_KEY = "your-key-here"
   docker build -t pulselens-ai .
   docker run -p 8000:8000 pulselens-ai
   ```
-
----
-
-## Interview Notes
-
-See [`PulseLens_AI_Interview_Notes.pdf`](PulseLens_AI_Interview_Notes.pdf) for a concise architecture walkthrough and interview Q&A.
