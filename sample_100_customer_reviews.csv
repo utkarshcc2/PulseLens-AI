@@ -1,0 +1,101 @@
+review_id,customer_name,product,rating,date,review
+REV-001,Vikram Menon,CloudSync Speaker,5,2026-10-25,Exceeded my expectations! Smooth checkout experience and arrived a day early.
+REV-002,Siddharth Malhotra,SmartFit Watch Pro,5,2026-10-18,Packaging was neat and customer support answered my setup question in 5 minutes.
+REV-003,Riya Rao,ErgoDesk Lamp,2,2026-11-28,Late delivery and missing charging cable inside the box. Disappointed.
+REV-004,Siddharth Reddy,SmartFit Watch Pro,5,2026-10-02,Impressed with the quick shipping and premium finish. Five stars!
+REV-005,Priya Iyer,SmartFit Watch Pro,3,2026-12-04,"Delivery took the expected time. Quality is okay, could be slightly better."
+REV-006,Pooja Bhat,PulseLens Headphones,5,2026-11-03,Works seamlessly right out of the box. Great value for money.
+REV-007,Rahul Chopra,ErgoDesk Lamp,5,2026-11-24,Absolutely love the build quality and super fast delivery! Totally worth every rupee.
+REV-008,Ananya Rao,ErgoDesk Lamp,3,2026-12-06,Average experience overall. Setup instructions could be clearer.
+REV-009,Ananya Singh,AeroPods Max,5,2026-10-05,Impressed with the quick shipping and premium finish. Five stars!
+REV-010,Arjun Chopra,SmartFit Watch Pro,2,2026-11-18,The app keeps crashing on the checkout payment screen. Please fix this bug.
+REV-011,Diya Chopra,NovaPhone Case,3,2026-10-10,"Delivery took the expected time. Quality is okay, could be slightly better."
+REV-012,Neha Kulkarni,NovaPhone Case,5,2026-11-21,Absolutely love the build quality and super fast delivery! Totally worth every rupee.
+REV-013,Ishita Sharma,PulseLens Headphones,5,2026-10-31,"Very sleek design, comfortable to use daily, and reasonably priced."
+REV-014,Meera Menon,PulseLens Headphones,4,2026-09-25,Impressed with the quick shipping and premium finish. Five stars!
+REV-015,Riya Mehta,SmartFit Watch Pro,3,2026-12-08,"It works fine so far, though the battery life is just average."
+REV-016,Riya Kulkarni,ErgoDesk Lamp,4,2026-11-21,Works seamlessly right out of the box. Great value for money.
+REV-017,Riya Joshi,CloudSync Speaker,4,2026-10-24,Works seamlessly right out of the box. Great value for money.
+REV-018,Neha Malhotra,NovaPhone Case,1,2026-11-11,The app keeps crashing on the checkout payment screen. Please fix this bug.
+REV-019,Rohan Gupta,PulseLens Headphones,3,2026-11-29,Packaging was standard and the item matches the description. Fair enough.
+REV-020,Meera Menon,SmartFit Watch Pro,4,2026-09-15,Amazing sound clarity and battery lasts all week. Best purchase this year.
+REV-021,Priya Krishnan,PulseLens Headphones,5,2026-09-19,Fantastic product quality! Already recommended it to three friends.
+REV-022,Meera Patel,CloudSync Speaker,5,2026-11-16,Exceeded my expectations! Smooth checkout experience and arrived a day early.
+REV-023,Aditya Menon,AeroPods Max,4,2026-10-16,Impressed with the quick shipping and premium finish. Five stars!
+REV-024,Vikram Iyer,PulseLens Headphones,1,2026-12-08,Late delivery and missing charging cable inside the box. Disappointed.
+REV-025,Pooja Malhotra,CloudSync Speaker,1,2026-09-21,The app keeps crashing on the checkout payment screen. Please fix this bug.
+REV-026,Karan Iyer,SmartFit Watch Pro,5,2026-10-09,Exceeded my expectations! Smooth checkout experience and arrived a day early.
+REV-027,Kabir Desai,SmartFit Watch Pro,1,2026-10-20,Login error keeps logging me out of the app every time I open it.
+REV-028,Rohan Malhotra,NovaPhone Case,5,2026-09-27,Absolutely love the build quality and super fast delivery! Totally worth every rupee.
+REV-029,Riya Sharma,PulseLens Headphones,1,2026-10-15,Poor build quality — stopped working after just two weeks of light use.
+REV-030,Ishita Joshi,AeroPods Max,5,2026-09-22,Packaging was neat and customer support answered my setup question in 5 minutes.
+REV-031,Siddharth Patel,AeroPods Max,5,2026-10-21,Works seamlessly right out of the box. Great value for money.
+REV-032,Riya Bansal,SmartFit Watch Pro,5,2026-10-09,"Very sleek design, comfortable to use daily, and reasonably priced."
+REV-033,Priya Menon,CloudSync Speaker,3,2026-11-23,"Product is decent for the price, nothing extraordinary but gets the job done."
+REV-034,Karan Nair,PulseLens Headphones,3,2026-11-28,"It works fine so far, though the battery life is just average."
+REV-035,Nikhil Chopra,SmartFit Watch Pro,3,2026-09-22,Packaging was standard and the item matches the description. Fair enough.
+REV-036,Rohan Kulkarni,PulseLens Headphones,5,2026-11-30,Amazing sound clarity and battery lasts all week. Best purchase this year.
+REV-037,Meera Kapoor,PulseLens Headphones,1,2026-11-26,Customer support never replied to my refund email. Terrible service experience.
+REV-038,Priya Bhat,PulseLens Headphones,4,2026-11-07,Fantastic product quality! Already recommended it to three friends.
+REV-039,Vikram Gupta,SmartFit Watch Pro,1,2026-10-18,Late delivery and missing charging cable inside the box. Disappointed.
+REV-040,Diya Malhotra,ErgoDesk Lamp,5,2026-09-24,Absolutely love the build quality and super fast delivery! Totally worth every rupee.
+REV-041,Aditya Iyer,PulseLens Headphones,5,2026-11-22,Exceeded my expectations! Smooth checkout experience and arrived a day early.
+REV-042,Kabir Reddy,PulseLens Headphones,5,2026-10-16,Fantastic product quality! Already recommended it to three friends.
+REV-043,Rahul Rao,CloudSync Speaker,5,2026-10-23,Absolutely love the build quality and super fast delivery! Totally worth every rupee.
+REV-044,Riya Singh,CloudSync Speaker,5,2026-09-28,Packaging was neat and customer support answered my setup question in 5 minutes.
+REV-045,Ananya Rao,SmartFit Watch Pro,5,2026-10-19,"Very sleek design, comfortable to use daily, and reasonably priced."
+REV-046,Karan Joshi,CloudSync Speaker,3,2026-12-05,Average experience overall. Setup instructions could be clearer.
+REV-047,Nikhil Bansal,ErgoDesk Lamp,3,2026-09-21,"Product is decent for the price, nothing extraordinary but gets the job done."
+REV-048,Pooja Patel,PulseLens Headphones,3,2026-09-15,Average experience overall. Setup instructions could be clearer.
+REV-049,Kabir Patel,SmartFit Watch Pro,5,2026-11-10,Works seamlessly right out of the box. Great value for money.
+REV-050,Ananya Verma,CloudSync Speaker,4,2026-10-04,Absolutely love the build quality and super fast delivery! Totally worth every rupee.
+REV-051,Aditya Rao,SmartFit Watch Pro,1,2026-11-09,Poor build quality — stopped working after just two weeks of light use.
+REV-052,Neha Nair,ErgoDesk Lamp,5,2026-10-11,Exceeded my expectations! Smooth checkout experience and arrived a day early.
+REV-053,Neha Rao,AeroPods Max,4,2026-12-03,Packaging was neat and customer support answered my setup question in 5 minutes.
+REV-054,Meera Kulkarni,SmartFit Watch Pro,5,2026-11-06,Absolutely love the build quality and super fast delivery! Totally worth every rupee.
+REV-055,Karan Desai,CloudSync Speaker,5,2026-10-16,"Very sleek design, comfortable to use daily, and reasonably priced."
+REV-056,Ananya Kapoor,PulseLens Headphones,5,2026-11-14,Exceeded my expectations! Smooth checkout experience and arrived a day early.
+REV-057,Rahul Reddy,ErgoDesk Lamp,3,2026-10-14,"Delivery took the expected time. Quality is okay, could be slightly better."
+REV-058,Aarav Joshi,AeroPods Max,3,2026-10-27,Average experience overall. Setup instructions could be clearer.
+REV-059,Rohan Patel,ErgoDesk Lamp,5,2026-12-06,Works seamlessly right out of the box. Great value for money.
+REV-060,Riya Gupta,PulseLens Headphones,3,2026-09-29,Average experience overall. Setup instructions could be clearer.
+REV-061,Sneha Menon,ErgoDesk Lamp,5,2026-09-19,Amazing sound clarity and battery lasts all week. Best purchase this year.
+REV-062,Neha Gupta,AeroPods Max,5,2026-12-01,Amazing sound clarity and battery lasts all week. Best purchase this year.
+REV-063,Aditya Joshi,ErgoDesk Lamp,5,2026-09-20,Works seamlessly right out of the box. Great value for money.
+REV-064,Riya Joshi,ErgoDesk Lamp,3,2026-11-09,"Product is decent for the price, nothing extraordinary but gets the job done."
+REV-065,Karan Bhat,ErgoDesk Lamp,2,2026-12-08,The app keeps crashing on the checkout payment screen. Please fix this bug.
+REV-066,Diya Chopra,ErgoDesk Lamp,5,2026-12-09,Works seamlessly right out of the box. Great value for money.
+REV-067,Diya Rao,SmartFit Watch Pro,2,2026-10-09,Late delivery and missing charging cable inside the box. Disappointed.
+REV-068,Siddharth Kulkarni,NovaPhone Case,5,2026-11-26,"Very sleek design, comfortable to use daily, and reasonably priced."
+REV-069,Aarav Singh,ErgoDesk Lamp,2,2026-10-11,Late delivery and missing charging cable inside the box. Disappointed.
+REV-070,Tanvi Gupta,AeroPods Max,5,2026-11-10,Impressed with the quick shipping and premium finish. Five stars!
+REV-071,Nikhil Bansal,CloudSync Speaker,5,2026-10-06,Amazing sound clarity and battery lasts all week. Best purchase this year.
+REV-072,Tanvi Gupta,PulseLens Headphones,1,2026-10-15,Package arrived crushed and damaged. Replacement process is way too slow.
+REV-073,Vikram Mehta,PulseLens Headphones,4,2026-09-20,Exceeded my expectations! Smooth checkout experience and arrived a day early.
+REV-074,Tanvi Verma,AeroPods Max,2,2026-11-07,Customer support never replied to my refund email. Terrible service experience.
+REV-075,Siddharth Bansal,AeroPods Max,5,2026-10-16,Packaging was neat and customer support answered my setup question in 5 minutes.
+REV-076,Aarav Iyer,AeroPods Max,2,2026-10-13,Poor build quality — stopped working after just two weeks of light use.
+REV-077,Nikhil Malhotra,PulseLens Headphones,4,2026-11-25,Exceeded my expectations! Smooth checkout experience and arrived a day early.
+REV-078,Ananya Malhotra,SmartFit Watch Pro,3,2026-11-13,"Price feels a bit high for the features offered, but quality is acceptable."
+REV-079,Nikhil Rao,NovaPhone Case,2,2026-10-25,Login error keeps logging me out of the app every time I open it.
+REV-080,Nikhil Desai,NovaPhone Case,3,2026-11-11,"Delivery took the expected time. Quality is okay, could be slightly better."
+REV-081,Ishita Malhotra,ErgoDesk Lamp,3,2026-10-16,"Price feels a bit high for the features offered, but quality is acceptable."
+REV-082,Arjun Chopra,AeroPods Max,5,2026-12-04,Exceeded my expectations! Smooth checkout experience and arrived a day early.
+REV-083,Rohan Singh,SmartFit Watch Pro,5,2026-10-19,Fantastic product quality! Already recommended it to three friends.
+REV-084,Riya Verma,SmartFit Watch Pro,1,2026-10-04,Customer support never replied to my refund email. Terrible service experience.
+REV-085,Kabir Joshi,PulseLens Headphones,1,2026-11-07,Late delivery and missing charging cable inside the box. Disappointed.
+REV-086,Rahul Desai,PulseLens Headphones,5,2026-10-11,Works seamlessly right out of the box. Great value for money.
+REV-087,Aditya Sharma,NovaPhone Case,5,2026-11-02,Impressed with the quick shipping and premium finish. Five stars!
+REV-088,Neha Singh,AeroPods Max,3,2026-11-07,Packaging was standard and the item matches the description. Fair enough.
+REV-089,Riya Bhat,SmartFit Watch Pro,5,2026-11-16,Exceeded my expectations! Smooth checkout experience and arrived a day early.
+REV-090,Ishita Sharma,AeroPods Max,3,2026-10-28,"Price feels a bit high for the features offered, but quality is acceptable."
+REV-091,Siddharth Kulkarni,AeroPods Max,2,2026-10-01,Delivery was delayed by 6 days with zero tracking updates. Very frustrating!
+REV-092,Aditya Menon,CloudSync Speaker,5,2026-09-18,Amazing sound clarity and battery lasts all week. Best purchase this year.
+REV-093,Kabir Malhotra,SmartFit Watch Pro,5,2026-09-21,"Very sleek design, comfortable to use daily, and reasonably priced."
+REV-094,Vikram Malhotra,ErgoDesk Lamp,5,2026-10-28,Works seamlessly right out of the box. Great value for money.
+REV-095,Pooja Patel,PulseLens Headphones,4,2026-11-14,Absolutely love the build quality and super fast delivery! Totally worth every rupee.
+REV-096,Priya Reddy,SmartFit Watch Pro,4,2026-12-07,Amazing sound clarity and battery lasts all week. Best purchase this year.
+REV-097,Priya Sharma,SmartFit Watch Pro,2,2026-10-10,Delivery was delayed by 6 days with zero tracking updates. Very frustrating!
+REV-098,Meera Mehta,AeroPods Max,5,2026-12-09,Amazing sound clarity and battery lasts all week. Best purchase this year.
+REV-099,Vikram Malhotra,CloudSync Speaker,5,2026-10-17,Fantastic product quality! Already recommended it to three friends.
+REV-100,Tanvi Iyer,SmartFit Watch Pro,1,2026-10-24,The app keeps crashing on the checkout payment screen. Please fix this bug.

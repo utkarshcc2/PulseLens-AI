@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseLens AI — Sentiment Analysis & Customer Insights</title>
+  <meta name="description" content="GenAI-powered sentiment analysis, emotion detection, issue prioritization, and interactive customer insights." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <!-- Ambient Midnight-Aurora Backdrop -->
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-violet"></div>
+    <div class="orb orb-emerald"></div>
+  </div>
+
+  <!-- Hidden Upload Input -->
+  <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" hidden />
+
+  <!-- Full-Screen Upload Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay hidden" role="status" aria-live="polite">
+    <div class="loading-card glass">
+      <div class="aurora-spinner" aria-hidden="true"></div>
+      <h3 id="loadingTitle">Analyzing reviews...</h3>
+      <p id="loadingSub">Parsing file, scoring sentiment &amp; building charts. Please wait.</p>
+    </div>
+  </div>
+
+  <!-- Top Navigation Bar -->
+  <header class="navbar glass">
+    <div class="nav-inner">
+      <a href="#home" class="brand" data-nav="home">
+        <span class="brand-mark">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 12h4l2.5-6 4 12 2.5-6h5" stroke="url(#plGrad)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="plGrad" x1="3" y1="6" x2="21" y2="18" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#22d3ee"/>
+                <stop offset="0.5" stop-color="#a78bfa"/>
+                <stop offset="1" stop-color="#34d399"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-stack">
+          <span class="brand-text">PulseLens <span class="brand-ai">AI</span></span>
+          <span class="brand-by">by Utkarsh Srivastava</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#home" class="nav-link active" data-nav="home">Home</a>
+        <a href="#dashboard" class="nav-link" data-nav="dashboard">Dashboard</a>
+        <a href="#explorer" class="nav-link" data-nav="explorer">Reviews Explorer</a>
+        <a href="#analyzer" class="nav-link" data-nav="analyzer">AI Copilot</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="tech-pill">Python · NLP · GenAI</span>
+        <button id="modeToggleBtn" class="mode-pill" type="button" title="Toggle Offline NLP vs Online LLM Mode">
+          <span class="status-dot"></span>
+          <span id="modeLabel">Offline NLP</span>
+        </button>
+        <button id="navUploadBtn" class="btn-upload" type="button">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="17 8 12 3 7 8"/>
+            <line x1="12" y1="3" x2="12" y2="15"/>
+          </svg>
+          <span>Upload CSV/Excel</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Toast Banner -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- SECTION 1: Hero Welcome Strip -->
+    <section id="home" class="hero glass">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="pulse-ring"></span>
+          <span>GenAI-Powered Customer Voice Intelligence</span>
+        </div>
+        <h1>Turn raw reviews into <span class="gradient-text">prioritized action</span> in seconds.</h1>
+        <p class="hero-sub">
+          Transform lakhs of raw customer reviews into clear business decisions in seconds — powered by fast offline NLP or optional Gemini, Groq, OpenAI &amp; Ollama LLMs. Uncover sentiment trends, emotions, top complaint drivers, and ready-to-send replies automatically.
+        </p>
+        <div class="quick-pills">
+          <button id="btnHeroUpload" class="pill pill-violet" type="button">
+            <span>↑</span> Upload Excel/CSV
+          </button>
+          <a href="#analyzer" class="pill pill-emerald" data-nav="analyzer">
+            <span>✦</span> Ask AI Copilot
+          </a>
+        </div>
+      </div>
+      <div class="hero-meta">
+        <div class="pulse-panel">
+          <div class="pulse-panel-top">
+            <span class="pulse-live"><i class="pulse-dot"></i> Live Workspace</span>
+            <span class="meta-badge meta-badge-emerald" id="engineBadge">Zero-Key</span>
+          </div>
+
+          <div class="pulse-wave" aria-hidden="true">
+            <svg viewBox="0 0 320 74" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="waveStroke" x1="0" y1="37" x2="320" y2="37" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#22d3ee"/>
+                  <stop offset="0.5" stop-color="#a78bfa"/>
+                  <stop offset="1" stop-color="#2dd4bf"/>
+                </linearGradient>
+                <linearGradient id="waveFill" x1="160" y1="10" x2="160" y2="74" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#22d3ee" stop-opacity="0.22"/>
+                  <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <path d="M0 54 C28 52, 42 26, 70 30 C98 34, 112 58, 140 44 C168 30, 184 12, 214 22 C244 32, 260 50, 288 34 C304 25, 312 18, 320 14 L320 74 L0 74 Z" fill="url(#waveFill)"/>
+              <path d="M0 54 C28 52, 42 26, 70 30 C98 34, 112 58, 140 44 C168 30, 184 12, 214 22 C244 32, 260 50, 288 34 C304 25, 312 18, 320 14" stroke="url(#waveStroke)" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="214" cy="22" r="4.5" fill="#a78bfa"/>
+              <circle cx="214" cy="22" r="9" fill="#a78bfa" fill-opacity="0.22"/>
+            </svg>
+          </div>
+
+          <div class="pulse-stats">
+            <div class="p-stat">
+              <span class="meta-label">Max File Size</span>
+              <strong>100 MB</strong>
+            </div>
+            <div class="p-stat">
+              <span class="meta-label">Row Capacity</span>
+              <strong>10 Lakh+</strong>
+            </div>
+            <div class="p-stat">
+              <span class="meta-label">Engine</span>
+              <strong id="engineLabel">offline-nlp-v1</strong>
+            </div>
+            <div class="p-stat">
+              <span class="meta-label">Formats</span>
+              <strong>.CSV · .XLSX</strong>
+            </div>
+          </div>
+
+          <div class="pulse-footer">
+            <span class="meta-label">Active Dataset</span>
+            <strong id="datasetLabel">Sample E-Commerce</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Key Metrics (4 KPI Cards) -->
+    <section id="dashboard" class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-tag tag-cyan">Section 02 · Overview</span>
+          <h2>Key Metrics</h2>
+        </div>
+        <span class="dataset-badge" id="lastUpdatedBadge">Live Insights Ready</span>
+      </div>
+
+      <div id="detectedColsBar" class="detected-bar hidden"></div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card glass accent-cyan">
+          <div class="kpi-top">
+            <span class="kpi-label">Total Reviews</span>
+            <span class="kpi-icon">∑</span>
+          </div>
+          <div class="kpi-value" id="kpiTotal">—</div>
+          <div class="kpi-foot" id="kpiTotalSub">Waiting for dataset</div>
+        </article>
+
+        <article class="kpi-card glass accent-emerald">
+          <div class="kpi-top">
+            <span class="kpi-label">Positive Rate</span>
+            <span class="kpi-icon">↗</span>
+          </div>
+          <div class="kpi-value" id="kpiPositive">—</div>
+          <div class="kpi-foot" id="kpiPositiveSub">Neutral &amp; Negative split</div>
+        </article>
+
+        <article class="kpi-card glass accent-violet">
+          <div class="kpi-top">
+            <span class="kpi-label">Avg Confidence</span>
+            <span class="kpi-icon">◈</span>
+          </div>
+          <div class="kpi-value" id="kpiConfidence">—</div>
+          <div class="kpi-foot" id="kpiConfidenceSub">Model certainty score</div>
+        </article>
+
+        <article class="kpi-card glass accent-rose">
+          <div class="kpi-top">
+            <span class="kpi-label">Top Issue</span>
+            <span class="kpi-icon">!</span>
+          </div>
+          <div class="kpi-value kpi-value-sm" id="kpiTopIssue">—</div>
+          <div class="kpi-foot" id="kpiTopIssueSub">Primary dissatisfaction driver</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 3: AI Insights -->
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <span class="section-tag tag-violet">Section 03 · Intelligence</span>
+          <h2>AI Insights</h2>
+        </div>
+      </div>
+
+      <div class="insights-grid">
+        <article class="summary-card glass">
+          <div class="card-title-row">
+            <div class="title-with-icon">
+              <span class="head-icon head-violet">✦</span>
+              <h3>AI Executive Summary</h3>
+            </div>
+            <span class="chip chip-violet">Synthesized</span>
+          </div>
+          <div class="sent-bar-wrap" aria-label="Sentiment balance bar">
+            <div class="sent-bar-track">
+              <span id="barPos" class="sent-seg seg-pos" style="width:0%"></span>
+              <span id="barNeu" class="sent-seg seg-neu" style="width:0%"></span>
+              <span id="barNeg" class="sent-seg seg-neg" style="width:0%"></span>
+            </div>
+            <div class="sent-bar-legend" id="sentBarLegend">
+              <span><i class="dot dot-pos"></i> Positive —</span>
+              <span><i class="dot dot-neu"></i> Neutral —</span>
+              <span><i class="dot dot-neg"></i> Negative —</span>
+            </div>
+          </div>
+          <p id="execSummary" class="exec-text">
+            Load sample data or upload a CSV/Excel file to generate an executive synthesis of customer sentiment, dominant emotions, and operational risk areas.
+          </p>
+          <ul id="insightHighlights" class="highlights-list"></ul>
+        </article>
+
+        <article class="queue-card glass">
+          <div class="card-title-row">
+            <div class="title-with-icon">
+              <span class="head-icon head-amber">⚑</span>
+              <h3>Priority Fix Queue</h3>
+            </div>
+            <span class="chip chip-amber">Action Ranked</span>
+          </div>
+          <div id="priorityQueue" class="queue-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Analytics Studio -->
+    <section class="section-block">
+      <div class="section-header studio-header">
+        <div>
+          <span class="section-tag tag-emerald">Section 04 · Visualization</span>
+          <h2>Analytics Studio</h2>
+        </div>
+        <div class="filter-pills" role="group" aria-label="Filter charts by sentiment">
+          <button class="filter-pill active" data-filter="All" type="button">All</button>
+          <button class="filter-pill pill-f-pos" data-filter="Positive" type="button">Positive</button>
+          <button class="filter-pill pill-f-neu" data-filter="Neutral" type="button">Neutral</button>
+          <button class="filter-pill pill-f-neg" data-filter="Negative" type="button">Negative</button>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <article class="chart-card glass">
+          <div class="chart-head">
+            <h3>Sentiment Split</h3>
+            <span class="chart-sub">Share of reviews</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartSplit"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card glass chart-wide">
+          <div class="chart-head">
+            <h3>Sentiment Trend</h3>
+            <span class="chart-sub">Volume over time</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartTrend"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card glass chart-wide">
+          <div class="chart-head">
+            <h3>Issue Categories</h3>
+            <span class="chart-sub">Stacked by sentiment</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartIssues"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card glass">
+          <div class="chart-head">
+            <h3>Emotion Distribution</h3>
+            <span class="chart-sub">Detected emotional tone</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartEmotion"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card glass">
+          <div class="chart-head">
+            <h3>Rating vs Sentiment</h3>
+            <span class="chart-sub">Star rating alignment</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartRating"></canvas>
+          </div>
+        </article>
+
+        <article class="chart-card glass">
+          <div class="chart-head">
+            <h3>Confidence Score</h3>
+            <span class="chart-sub">Histogram distribution</span>
+          </div>
+          <div class="chart-wrap">
+            <canvas id="chartConfidence"></canvas>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Reviews Explorer Section -->
+    <section id="explorer" class="section-block">
+      <div class="section-header studio-header">
+        <div>
+          <span class="section-tag tag-amber">Drill-Down</span>
+          <h2>Reviews Explorer</h2>
+        </div>
+        <div class="explorer-controls">
+          <input id="searchInput" class="search-input" type="search" placeholder="Search review, product, or issue..." />
+          <a id="exportCsvBtn" class="btn-secondary" href="/api/export" download>Export CSV</a>
+        </div>
+      </div>
+
+      <div class="table-card glass">
+        <div class="table-scroll">
+          <table class="reviews-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Product</th>
+                <th>Review &amp; AI Suggested Reply</th>
+                <th>Rating</th>
+                <th>Sentiment</th>
+                <th>Emotion</th>
+                <th>Issue</th>
+                <th>Conf.</th>
+              </tr>
+            </thead>
+            <tbody id="reviewsTableBody"></tbody>
+          </table>
+        </div>
+        <div class="table-foot">
+          <span id="tableCount">Showing 0 reviews</span>
+          <button id="loadMoreBtn" class="btn-secondary hidden" type="button" style="padding:5px 12px;font-size:0.78rem;">Load more</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Copilot & Insights Lab -->
+    <section id="analyzer" class="section-block">
+      <div class="section-header studio-header">
+        <div>
+          <span class="section-tag tag-rose">GenAI Workspace</span>
+          <h2>AI Copilot &amp; Lab</h2>
+        </div>
+        <div class="lab-tabs" role="tablist" aria-label="AI Lab tools">
+          <button class="lab-tab active" data-lab-tab="copilot" type="button" role="tab">Ask Dataset AI</button>
+          <button class="lab-tab" data-lab-tab="reply" type="button" role="tab">Reply Studio</button>
+          <button class="lab-tab" data-lab-tab="single" type="button" role="tab">Single Tester</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: Ask Dataset AI Copilot -->
+      <div id="lab-copilot" class="lab-panel glass">
+        <div class="copilot-feed" id="copilotFeed">
+          <div class="chat-msg chat-ai">
+            <span class="chat-avatar">✦</span>
+            <div class="chat-bubble">
+              <strong>PulseLens Copilot</strong>
+              <p>I'm connected to your active dataset. Ask about top complaint drivers, worst-performing products, emotional trends, or a prioritized 30-day action plan.</p>
+            </div>
+          </div>
+        </div>
+        <div class="copilot-prompts">
+          <button type="button" class="prompt-chip" data-ask="What are the top complaints?">Top complaints?</button>
+          <button type="button" class="prompt-chip" data-ask="Which products need the most attention?">Worst products?</button>
+          <button type="button" class="prompt-chip" data-ask="Give me a 3-step action plan">Action plan</button>
+          <button type="button" class="prompt-chip" data-ask="What do customers love most?">Positive highlights</button>
+          <button type="button" class="prompt-chip" data-ask="Show emotion and confidence breakdown">Emotion &amp; confidence</button>
+        </div>
+        <form id="copilotForm" class="copilot-bar">
+          <input id="copilotInput" type="text" placeholder="Ask anything about your uploaded reviews..." autocomplete="off" />
+          <button class="btn-primary" type="submit">Ask AI</button>
+        </form>
+      </div>
+
+      <!-- Tab 2: AI Reply Studio -->
+      <div id="lab-reply" class="lab-panel hidden">
+        <div class="analyzer-grid">
+          <div class="analyzer-form glass">
+            <div class="form-row">
+              <label for="replyReviewSelect">Pick a Real Review from Dataset</label>
+              <select id="replyReviewSelect"></select>
+            </div>
+            <div class="form-row">
+              <label>Reply Tone</label>
+              <div class="tone-pills" id="tonePills">
+                <button type="button" class="tone-pill active" data-tone="empathetic">Empathetic</button>
+                <button type="button" class="tone-pill" data-tone="executive">Formal / Exec</button>
+                <button type="button" class="tone-pill" data-tone="recovery">Win-Back Offer</button>
+                <button type="button" class="tone-pill" data-tone="concise">Short &amp; Direct</button>
+              </div>
+            </div>
+            <div class="selected-quote-box" id="selectedQuoteBox">
+              <small>Selected Customer Review</small>
+              <p>Load a dataset to draft tailored customer replies.</p>
+            </div>
+          </div>
+
+          <div class="result-card glass">
+            <div class="res-head">
+              <span class="chip chip-violet">Ready-to-Send Draft</span>
+              <button type="button" class="copy-btn" id="copyStudioReplyBtn">Copy Reply</button>
+            </div>
+            <div class="reply-box" style="flex:1;display:flex;flex-direction:column;justify-content:center;">
+              <p id="studioReplyText" style="margin:0;font-size:0.95rem;line-height:1.68;color:#f1f5f9;">
+                Select any review on the left to generate a tone-matched customer response.
+              </p>
+            </div>
+            <div id="studioReplyMeta" class="queue-meta"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Single Review Tester -->
+      <div id="lab-single" class="lab-panel hidden">
+        <div class="analyzer-grid">
+          <form id="singleForm" class="analyzer-form glass">
+            <div class="form-row">
+              <label for="singleText">Customer Review Text</label>
+              <textarea id="singleText" rows="5" placeholder="Paste any customer review here (e.g., 'Delivery was delayed by 5 days and the box arrived crushed, though support eventually offered a credit.')" required></textarea>
+            </div>
+
+            <div class="form-split">
+              <div class="form-row">
+                <label for="singleRating">Star Rating (optional)</label>
+                <select id="singleRating">
+                  <option value="">Auto / None</option>
+                  <option value="5">5 ★ — Excellent</option>
+                  <option value="4">4 ★ — Good</option>
+                  <option value="3">3 ★ — Average</option>
+                  <option value="2">2 ★ — Poor</option>
+                  <option value="1">1 ★ — Terrible</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="singleProduct">Product Name (optional)</label>
+                <input id="singleProduct" type="text" placeholder="e.g., Aura ANC Headphones" />
+              </div>
+            </div>
+
+            <div class="preset-row">
+              <span class="preset-label">Quick try:</span>
+              <button type="button" class="preset-chip" data-preset="pos">Positive</button>
+              <button type="button" class="preset-chip" data-preset="neu">Mixed</button>
+              <button type="button" class="preset-chip" data-preset="neg">Negative</button>
+            </div>
+
+            <button id="analyzeBtn" class="btn-primary" type="submit">Analyze Review</button>
+          </form>
+
+          <div id="singleResult" class="result-card glass">
+            <div class="result-empty">
+              <div class="empty-icon">◎</div>
+              <h3>Ready to analyze</h3>
+              <p>Submit a review on the left to inspect its sentiment polarity, confidence score, emotion, issue category, keywords, and AI-crafted reply.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mode Settings Modal -->
+  <div id="modeModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modeModalTitle">
+    <div class="modal-card glass">
+      <div class="modal-head">
+        <h3 id="modeModalTitle">Inference Engine Mode</h3>
+        <button id="closeModeModal" class="icon-close" type="button" aria-label="Close">×</button>
+      </div>
+      <p id="modeNote" class="modal-note"></p>
+      <div class="form-row">
+        <label for="modeSelect">Mode</label>
+        <select id="modeSelect">
+          <option value="offline">Offline NLP (Zero API Key, Instant)</option>
+          <option value="online">Online LLM (Gemini / Groq / OpenAI / Ollama)</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="providerSelect">LLM Provider (for Online Mode)</label>
+        <select id="providerSelect">
+          <option value="gemini">Google Gemini (gemini-2.0-flash)</option>
+          <option value="groq">Groq (llama-3.3-70b-versatile)</option>
+          <option value="openai">OpenAI (gpt-4o-mini)</option>
+          <option value="ollama">Ollama Local (llama3.2)</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button id="cancelModeBtn" class="btn-secondary" type="button">Cancel</button>
+        <button id="saveModeBtn" class="btn-primary" type="button">Apply Mode</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>
+      <strong>PulseLens AI</strong> · Built by <span class="footer-author">Utkarsh Srivastava</span> · FastAPI · Pandas · NLP · Chart.js
+    </p>
+  </footer>
+</body>
+</html>

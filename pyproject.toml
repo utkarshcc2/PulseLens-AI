@@ -1,0 +1,53 @@
+[project]
+name = "pulselens-ai"
+version = "1.0.0"
+description = "GenAI-Powered Sentiment Analysis & Customer Insights Platform"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115.0,<1.0.0",
+    "uvicorn[standard]>=0.32.0,<1.0.0",
+    "pydantic>=2.9.0,<3.0.0",
+    "pandas>=2.2.0,<3.0.0",
+    "openpyxl>=3.1.5,<4.0.0",
+    "python-multipart>=0.0.12,<1.0.0",
+    "httpx>=0.27.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.0,<9.0.0",
+    "pytest-asyncio>=0.24.0,<1.0.0",
+    "ruff>=0.7.0,<1.0.0",
+    "mypy>=1.13.0,<2.0.0",
+    "pandas-stubs>=2.2.0,<3.0.0",
+    "types-openpyxl>=3.1.5,<4.0.0",
+    "fpdf2>=2.8.0,<3.0.0",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+no_implicit_optional = true
+packages = ["app", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["openpyxl.*", "fpdf.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
