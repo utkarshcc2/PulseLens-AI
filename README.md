@@ -148,16 +148,3 @@ $env:GEMINI_API_KEY = "your-key-here"
 .\.venv\Scripts\mypy.exe .
 .\.venv\Scripts\pytest.exe -v --tb=short
 ```
-
----
-
-## Live Cloud Deployment
-
-- **Render (1-Click Blueprint via [`render.yaml`](render.yaml)):**
-  1. Sign in to [Render](https://render.com) with GitHub → **New +** → **Blueprint** → select `utkarshcc2/PulseLens-AI`.
-  2. Click **Apply** — Render installs dependencies, verifies `/health`, and publishes a public `https://...onrender.com` URL.
-- **Docker:**
-  ```bash
-  docker build -t pulselens-ai .
-  docker run -p 8000:8000 pulselens-ai
-  ```
